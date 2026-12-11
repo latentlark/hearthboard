@@ -1,0 +1,48 @@
+1
+00:00:00,000 --> 00:00:06,000
+Hearthboard: a bounty board where the realm itself holds the money until the work is accepted.
+
+2
+00:00:06,000 --> 00:00:14,000
+Escrow rules live in the realm, so neither side has to trust the other.
+
+3
+00:00:14,000 --> 00:00:25,000
+Post locks 5 GNOT. The poster cannot claim, a stranger cannot submit, the worker cannot approve.
+
+4
+00:00:25,000 --> 00:00:31,000
+The board in gnoweb: tags, status, reward and deadline, newest first, paginated.
+
+5
+00:00:31,000 --> 00:00:36,000
+Filter by tag or status through plain links. No frontend needed.
+
+6
+00:00:36,000 --> 00:00:42,000
+Every bounty has a page with its full history and the next valid steps.
+
+7
+00:00:42,000 --> 00:00:50,000
+Reject with a reason: the worker fixes and resubmits, then the poster approves.
+
+8
+00:00:50,000 --> 00:00:59,000
+Refunds: cancel an unclaimed bounty, or after a missed deadline. A second cancel is refused.
+
+9
+00:00:59,000 --> 00:01:08,000
+Disputes freeze the escrow. Only the named arbiter can rule, once.
+
+10
+00:01:08,000 --> 00:01:14,000
+Reputation lives on chain: completed jobs, GNOT earned, rejections, abandoned claims.
+
+11
+00:01:14,000 --> 00:01:22,000
+Tests cover permissions, deadlines, disputes and an accounting invariant checked after every step.
+
+12
+00:01:22,000 --> 00:01:27,000
+Open source. Built for Gno.land. Thanks for watching.
+

@@ -1,0 +1,313 @@
+
+==== Start local gnodev (chain id dev, rpc 127.0.0.1:26657) ====
+gnodev ready, realm preloaded: gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard
+
+==== Create local dev keys ====
+poster  g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5 (default dev account, premined)
+worker  g1pmnt6lqy79qygpzxdy0sf2d4vw0hlyzdgg4p3d
+arbiter g1da6vvwvcdz05k8g2dt64kfnrqgtrp0nsh7ygnz
+other   g1z89834c6arzh735k5lsp8enym6k4ggmz0yg0yy
+
+==== Fund local accounts (dev poster sends 50 GNOT each; local chain only) ====
+  worker funded: OK!
+  arbiter funded: OK!
+  other funded: OK!
+
+==== Scenario A: happy path with tags and arbiter, worker reputation ====
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Post -send 5000000ugnot Write\ the\ README Explain\ what\ Hearthboard\ is\ and\ how\ to\ run\ it docs\,\ writing 200 g1da6vvwvcdz05k8g2dt64kfnrqgtrp0nsh7ygnz  [as poster]
+  -> OK  (GAS USED: 5871514, STORAGE FEE: 510100ugnot)
+  realm account: g10fecqu7kdszn78wdy34kwzcjcz6gkzp229dpj5
+  balances: poster=9999834290900ugnot worker=50000000ugnot arbiter=50000000ugnot other=50000000ugnot realm=5000000ugnot
+  check OK: realm holds the escrow = 5000000ugnot
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Claim 1  [as poster]
+  -> ABORT: hearthboard: poster and arbiter cannot claim this bounty
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Claim 1  [as worker]
+  -> OK  (GAS USED: 3105558, STORAGE FEE: 15800ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Submit 1 https://example.com/not-mine  [as other]
+  -> ABORT: hearthboard: only the worker can submit
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Submit 1 https://example.com/readme-pr  [as worker]
+  -> OK  (GAS USED: 3277030, STORAGE FEE: 13900ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Approve 1  [as worker]
+  -> ABORT: hearthboard: only the poster can approve
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Approve 1  [as poster]
+  -> OK  (GAS USED: 6300726, STORAGE FEE: 320400ugnot)
+  balances: poster=9999832970500ugnot worker=52970300ugnot arbiter=50000000ugnot other=50000000ugnot realm=
+  check OK: realm balance after payout = 
+
+Bounty 1 page:
+# #1 Write the README
+
+[Board](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard) | [Open only](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?status=open) | [Tags](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:tags) | [About](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:about)
+
+- Status: **paid**
+- Reward: 5 GNOT (escrowed now: 0 GNOT)
+- Poster: [g1jg8mt...vsqf5](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:profile/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5)
+- Worker: [g1pmnt6...g4p3d](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:profile/g1pmnt6lqy79qygpzxdy0sf2d4vw0hlyzdgg4p3d)
+- Arbiter: [g1da6vv...7ygnz](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:profile/g1da6vvwvcdz05k8g2dt64kfnrqgtrp0nsh7ygnz)
+- Tags: [#docs](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=docs) [#writing](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=writing) 
+- Posted at block 9, deadline block 209
+
+> Explain what Hearthboard is and how to run it
+
+Delivery: `https://example.com/readme-pr`
+
+## History
+
+- block 9: posted with 5 GNOT escrowed
+- block 11: claimed
+- block 13: work submitted
+- block 15: approved by poster, 5 GNOT paid
+
+## Closed
+
+This bounty is paid. The escrow is settled.
+
+
+Worker profile:
+# Profile g1pmnt6...g4p3d
+
+[Board](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard) | [Open only](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?status=open) | [Tags](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:tags) | [About](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:about)
+
+`g1pmnt6lqy79qygpzxdy0sf2d4vw0hlyzdgg4p3d`
+
+| As worker | |
+|---|---|
+| Completed | 1 |
+| Earned | 5 GNOT |
+| Rejections received | 0 |
+| Claims abandoned | 0 |
+
+| As poster | |
+|---|---|
+| Bounties posted | 0 |
+| Paid out | 0 GNOT |
+
+Disputes involved in: 0
+
+
+==== Scenario B: reject with reason, resubmit, approve ====
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Post -send 3000000ugnot Add\ a\ CI\ script Run\ gno\ test\ and\ gno\ lint ci\,gno 200 ''  [as other]
+  -> OK  (GAS USED: 6416331, STORAGE FEE: 568400ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Claim 2  [as worker]
+  -> OK  (GAS USED: 3112903, STORAGE FEE: 15800ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Submit 2 https://example.com/ci-v1  [as worker]
+  -> OK  (GAS USED: 3283252, STORAGE FEE: 13500ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Reject 2 lint\ step\ is\ missing  [as other]
+  -> OK  (GAS USED: 5324980, STORAGE FEE: 16100ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Submit 2 https://example.com/ci-v2  [as worker]
+  -> OK  (GAS USED: 3292936, STORAGE FEE: 8600ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Approve 2  [as other]
+  -> OK  (GAS USED: 6935013, STORAGE FEE: 14300ugnot)
+  balances: poster=9999832970500ugnot worker=52932400ugnot arbiter=50000000ugnot other=43401200ugnot realm=
+
+==== Scenario C: cancel and refund an unclaimed bounty; refund after a missed deadline ====
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Post -send 2000000ugnot Translate\ the\ README German\ please docs\,i18n 200 ''  [as poster]
+  -> OK  (GAS USED: 6200834, STORAGE FEE: 259400ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Cancel 3  [as poster]
+  -> OK  (GAS USED: 3948934, STORAGE FEE: 12300ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Cancel 3  [as poster]
+  -> ABORT: hearthboard: bounty cannot be cancelled in status cancelled
+  (second cancel refused: no double refund)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Post -send 1500000ugnot Quick\ fix tiny\ job\,\ tiny\ deadline fix 3 ''  [as poster]
+  -> OK  (GAS USED: 6345087, STORAGE FEE: 252800ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Claim 4  [as worker]
+  -> OK  (GAS USED: 3131497, STORAGE FEE: 15800ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Cancel 4  [as poster]
+  -> ABORT: hearthboard: claimed bounty cannot be cancelled before its deadline
+  (deadline not reached yet; advance a few blocks)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Submit 4 https://example.com/too-late  [as worker]
+  -> ABORT: hearthboard: deadline passed
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Cancel 4  [as poster]
+  -> OK  (GAS USED: 4267854, STORAGE FEE: 11000ugnot)
+  balances: poster=9999825434997ugnot worker=51916600ugnot arbiter=50000000ugnot other=43401203ugnot realm=
+
+==== Scenario D: dispute resolved by the arbiter in favour of the poster ====
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Post -send 4000000ugnot Audit\ the\ escrow Read\ the\ realm\ and\ report\ issues security 200 g1da6vvwvcdz05k8g2dt64kfnrqgtrp0nsh7ygnz  [as poster]
+  -> OK  (GAS USED: 6451979, STORAGE FEE: 261300ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Claim 5  [as worker]
+  -> OK  (GAS USED: 3143905, STORAGE FEE: 15800ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Submit 5 https://example.com/audit  [as worker]
+  -> OK  (GAS USED: 3314214, STORAGE FEE: 13500ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Dispute 5  [as poster]
+  -> OK  (GAS USED: 5770096, STORAGE FEE: 9900ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Approve 5  [as poster]
+  -> ABORT: hearthboard: nothing submitted to approve
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Finalize 5  [as worker]
+  -> ABORT: hearthboard: only the worker of a submitted bounty can finalize
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Resolve 5 true  [as other]
+  -> ABORT: hearthboard: only the arbiter can resolve
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Resolve 5 false  [as arbiter]
+  -> OK  (GAS USED: 4298741, STORAGE FEE: 13300ugnot)
+  balances: poster=9999823163797ugnot worker=49887300ugnot arbiter=48986700ugnot other=43401203ugnot realm=
+  check OK: realm balance after scenarios A to D = 
+
+==== Scenario E: leave live bounties on the board (one open, one in progress) ====
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Post -send 8000000ugnot Design\ a\ logo\ for\ the\ board Simple\ flat\ logo\,\ SVG design 500 ''  [as other]
+  -> OK  (GAS USED: 6863096, STORAGE FEE: 256000ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Post -send 2500000ugnot Add\ GRC20\ support Allow\ escrow\ in\ a\ GRC20\ token\,\ not\ only\ GNOT gno\,grc20 500 g1da6vvwvcdz05k8g2dt64kfnrqgtrp0nsh7ygnz  [as poster]
+  -> OK  (GAS USED: 7023785, STORAGE FEE: 271100ugnot)
+
+$ gnokey maketx call -pkgpath gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -func Claim 7  [as worker]
+  -> OK  (GAS USED: 3163757, STORAGE FEE: 15800ugnot)
+  balances: poster=9999819392697ugnot worker=48871500ugnot arbiter=48986700ugnot other=34145203ugnot realm=10500000ugnot
+  check OK: realm holds both open escrows = 10500000ugnot
+
+==== Board, filters and pages as the chain renders them ====
+--- board (page 1)
+# Hearthboard
+
+[Board](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard) | [Open only](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?status=open) | [Tags](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:tags) | [About](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:about)
+
+Escrow bounty board. **7** bounties, **1** open, **2** paid, **10.5 GNOT** held in escrow.
+
+| # | Title | Reward | Tags | Status | Deadline (block) |
+|---|---|---|---|---|---|
+| [7](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:7) | Add GRC20 support | 2.5 GNOT | [#gno](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=gno) [#grc20](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=grc20) | claimed | 557 |
+| [6](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:6) | Design a logo for the board | 8 GNOT | [#design](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=design) | open | 555 |
+| [5](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:5) | Audit the escrow | 4 GNOT | [#security](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=security) | cancelled | 245 |
+| [4](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:4) | Quick fix | 1.5 GNOT | [#fix](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=fix) | cancelled | 36 |
+| [3](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:3) | Translate the README | 2 GNOT | [#docs](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=docs) [#i18n](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=i18n) | cancelled | 229 |
+| [2](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:2) | Add a CI script | 3 GNOT | [#ci](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=ci) [#gno](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=gno) | paid | 223 |
+| [1](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:1) | Write the README | 5 GNOT | [#docs](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=docs) [#writing](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=writing) | paid | 209 |
+
+Page 1 of 1
+
+
+--- tag filter: docs
+# Hearthboard
+
+[Board](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard) | [Open only](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?status=open) | [Tags](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:tags) | [About](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:about)
+
+Escrow bounty board. **7** bounties, **1** open, **2** paid, **10.5 GNOT** held in escrow.
+
+Filter: tag `docs` ([clear](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard))
+
+| # | Title | Reward | Tags | Status | Deadline (block) |
+|---|---|---|---|---|---|
+| [3](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:3) | Translate the README | 2 GNOT | [#docs](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=docs) [#i18n](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=i18n) | cancelled | 229 |
+| [1](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:1) | Write the README | 5 GNOT | [#docs](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=docs) [#writing](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=writing) | paid | 209 |
+
+Page 1 of 1
+
+
+--- status filter: paid
+# Hearthboard
+
+[Board](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard) | [Open only](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?status=open) | [Tags](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:tags) | [About](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:about)
+
+Escrow bounty board. **7** bounties, **1** open, **2** paid, **10.5 GNOT** held in escrow.
+
+Filter: status `paid` ([clear](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard))
+
+| # | Title | Reward | Tags | Status | Deadline (block) |
+|---|---|---|---|---|---|
+| [2](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:2) | Add a CI script | 3 GNOT | [#ci](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=ci) [#gno](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=gno) | paid | 223 |
+| [1](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:1) | Write the README | 5 GNOT | [#docs](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=docs) [#writing](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=writing) | paid | 209 |
+
+Page 1 of 1
+
+
+--- tags page
+# Tags
+
+[Board](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard) | [Open only](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?status=open) | [Tags](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:tags) | [About](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:about)
+
+- [#docs](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=docs) (2)
+- [#writing](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=writing) (1)
+- [#ci](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=ci) (1)
+- [#gno](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=gno) (2)
+- [#i18n](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=i18n) (1)
+- [#fix](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=fix) (1)
+- [#security](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=security) (1)
+- [#design](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=design) (1)
+- [#grc20](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=grc20) (1)
+
+
+--- poster profile
+# Profile g1jg8mt...vsqf5
+
+[Board](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard) | [Open only](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?status=open) | [Tags](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:tags) | [About](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:about)
+
+`g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5`
+
+| As worker | |
+|---|---|
+| Completed | 0 |
+| Earned | 0 GNOT |
+| Rejections received | 0 |
+| Claims abandoned | 0 |
+
+| As poster | |
+|---|---|
+| Bounties posted | 5 |
+| Paid out | 5 GNOT |
+
+Disputes involved in: 1
+
+
+--- bounty 5 (disputed then refunded)
+# #5 Audit the escrow
+
+[Board](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard) | [Open only](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?status=open) | [Tags](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:tags) | [About](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:about)
+
+- Status: **cancelled**
+- Reward: 4 GNOT (escrowed now: 0 GNOT)
+- Poster: [g1jg8mt...vsqf5](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:profile/g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5)
+- Worker: [g1pmnt6...g4p3d](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:profile/g1pmnt6lqy79qygpzxdy0sf2d4vw0hlyzdgg4p3d)
+- Arbiter: [g1da6vv...7ygnz](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:profile/g1da6vvwvcdz05k8g2dt64kfnrqgtrp0nsh7ygnz)
+- Tags: [#security](/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard?tag=security) 
+- Posted at block 45, deadline block 245
+
+> Read the realm and report issues
+
+Delivery: `https://example.com/audit`
+
+## History
+
+- block 45: posted with 4 GNOT escrowed
+- block 47: claimed
+- block 49: work submitted
+- block 51: disputed by g1jg8mt...vsqf5
+- block 53: resolved by arbiter in favour of the poster, 4 GNOT refunded
+
+## Closed
+
+This bounty is cancelled. The escrow is settled.
+
+
+==== gnoweb (browser view) reachable on http://127.0.0.1:8888 ====
+  GET /r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard -> 200
+
+==== Result ====
+ALL E2E CHECKS PASSED
