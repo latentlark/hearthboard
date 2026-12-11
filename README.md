@@ -6,6 +6,28 @@ A poster locks GNOT inside the realm when posting a bounty. A worker claims it, 
 
 ![board](demo/shots/01_board.png)
 
+## Live on the Gno.land testnet (Onyx, chain id onyx-1)
+
+- Realm path: gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard
+- Live page (gnoweb): https://onyx.testnets.gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard
+- RPC: https://rpc.onyx.testnets.gno.land:443
+- Deployer and poster: g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y. A second key (g17yk0wxat9fv9g2jwh0gstghxaw5h2v3hymkv5r) acted as the worker.
+- Read it from the command line: gnokey query vm/qrender -data "gno.land/r/g1mfz697cv7jsysms42gfgklsrjrgszj0x3wx52y/hearthboard:" -remote https://rpc.onyx.testnets.gno.land:443
+
+Verified on-chain transactions (hex hashes on onyx-1). The sequence shows the full escrow lifecycle: post, claim, submit, approve and payout, plus a post that was cancelled and refunded.
+
+| Step | Tx hash |
+|---|---|
+| Deploy (addpkg) | `b447354c38026f9812601dfcccd9a68d2f0d4dee1fa0f1527eaba36add9b2f59` |
+| Send 8 GNOT to worker key | `3f60075dcba412120f555e467a39f1b1e717aadb17e35cee95e8a237630057f7` |
+| Post bounty 1 (4 GNOT escrow) | `c62694776b4c6466074e0dbd797be86549c2894a63cc54bb3197c3bdb0e39938` |
+| Claim 1 (worker) | `6584edb6e3ca02c306109f481cd52f6f11b35fe417fed7f1c32c93aa8f4442a6` |
+| Submit 1 (worker) | `d1863816dac8234ca16bb4e888a84b8313f60006073869b2f7f329080e1ca923` |
+| Approve 1 (poster, 4 GNOT paid to worker) | `5e16f9ae70ba57b5cff707bcc0c33e36d09bb46764ba356be36419dc95b41778` |
+| Post bounty 2 (2 GNOT escrow, left open) | `5f288530a4864c1b9786149dc9abd2be63112b714c027374aedb63dd17d46347` |
+| Post bounty 3 (1.5 GNOT escrow) | `9ab385504b7cc141fbbeaf6bd0fa3a7d3669f0a665484365c8c6d949be6e8b11` |
+| Cancel 3 (poster refunded) | `9f58370b6c335a9904071e4576936b5a28e8d5bd5d456d863c31a22c77a1d742` |
+
 ## Why it matters for Gno.land
 
 - Small paid tasks (docs, translations, audits, design) are how new Gno builders get their first earnings. They are usually paid by hand, on trust.
