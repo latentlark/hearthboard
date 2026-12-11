@@ -139,7 +139,8 @@ if os.path.exists(tp):
     tl += [l.split(" (")[0] for l in open(tp).read().splitlines() if l.startswith("--- PASS") or l.startswith("ok")][:19]
 slide_terminal("11", tl, "Tests cover permissions, deadlines, disputes and an accounting invariant checked after every step.", "gno test")
 slides.append(("11", 8, "Tests cover permissions, deadlines, disputes and an accounting invariant checked after every step."))
-slide_title("12", "Hearthboard", f"{REPO_URL}   |   {REALM_PATH}", "Open source. Built for Gno.land. Thanks for watching.")
+slide_title("12", "Hearthboard", REPO_URL, "Open source. Built for Gno.land. Thanks for watching.")
+_img = Image.open(f"{SL}/12.png"); ImageDraw.Draw(_img).text((80, 370), REALM_PATH, font=F(SANS, 36), fill=ACC); _img.save(f"{SL}/12.png")
 slides.append(("12", 5, "Open source. Built for Gno.land. Thanks for watching."))
 
 # ---- video + srt
